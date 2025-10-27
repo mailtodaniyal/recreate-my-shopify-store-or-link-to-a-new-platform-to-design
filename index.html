@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqeek Coffee - Premium Coffee Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c1810;
+            --secondary: #8b6f47;
+            --accent: #d4a574;
+            --light: #f5f1ed;
+            --white: #ffffff;
+            --text: #1a1a1a;
+            --gray: #6b6b6b;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(212, 165, 116, 0.15), rgba(139, 111, 71, 0.05));
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bubble:nth-child(1) { width: 300px; height: 300px; left: 10%; top: 20%; animation-delay: 0s; }
+        .bubble:nth-child(2) { width: 200px; height: 200px; right: 15%; top: 60%; animation-delay: 3s; }
+        .bubble:nth-child(3) { width: 250px; height: 250px; left: 60%; bottom: 10%; animation-delay: 6s; }
+        .bubble:nth-child(4) { width: 180px; height: 180px; right: 40%; top: 10%; animation-delay: 9s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 40px) scale(0.9); }
+            75% { transform: translate(40px, 20px) scale(1.05); }
+        }
+
+        .dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dot {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.5); }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        header.scrolled {
+            padding: 15px 5%;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(44, 24, 16, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .section {
+            padding: 120px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 18px;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            justify-content: center;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .products-section {
+            background: var(--white);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: var(--white);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .product-info p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .add-to-cart {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-to-cart:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .training-section {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .training-section .section-title {
+            color: var(--white);
+        }
+
+        .training-section .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .training-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .training-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .training-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            transition: transform 0.3s ease;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .training-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .training-image:hover {
+            transform: scale(1.05);
+        }
+
+        .training-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .training-text p {
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .training-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .training-features li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .training-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            padding: 15px 0;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(44, 24, 16, 0.3);
+        }
+
+        .wholesale-section {
+            background: linear-gradient(135deg, #2c1810, #4a2f1f);
+            color: var(--white);
+        }
+
+        .wholesale-section .section-title {
+            color: var(--white);
+        }
+
+        .wholesale-section .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .wholesale-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            margin-bottom: 60px;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .benefit-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-10px);
+        }
+
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .benefit-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .wholesale-cta {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+        }
+
+        .wholesale-cta h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .wholesale-cta p {
+            margin-bottom: 30px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .parts-section {
+            background: var(--white);
+        }
+
+        .parts-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            margin-bottom: 60px;
+        }
+
+        .category-btn {
+            padding: 20px;
+            background: var(--light);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        .brands-section {
+            background: var(--light);
+            padding: 80px 5%;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand-logo {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            height: 150px;
+            font-size: 48px;
+            filter: grayscale(100%);
+            color: var(--primary);
+        }
+
+        .brand-logo:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 80px 5% 30px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .interactive-demo {
+            background: var(--light);
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .demo-viewer {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .demo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .demo-btn {
+            padding: 12px 30px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .demo-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .video-player {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-player:hover {
+            transform: scale(1.02);
+        }
+
+        .video-player img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .video-player:hover .play-overlay {
+            background: rgba(0,0,0,0.5);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: var(--light);
+            border: 2px solid transparent;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            color: var(--text);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        .product-demo-section {
+            background: var(--light);
+            padding: 80px 5%;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .demo-viewport {
+            width: 100%;
+            height: 400px;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--accent);
+        }
+
+        .demo-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .demo-info p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .demo-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .demo-features li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .demo-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        @media (max-width: 968px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 100px 40px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-cta {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .training-content,
+            .contact-container,
+            .demo-container {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .demo-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 80px 5%;
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .training-images {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="dots" id="dotsContainer"></div>
+    </div>
+
+    <header id="header">
+        <nav>
+            <a href="#" class="logo"><i class="fas fa-coffee"></i>AQEEK</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#training">Training</a></li>
+                <li><a href="#wholesale">Wholesale</a></li>
+                <li><a href="#parts">Espresso Parts</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#wholesale" class="btn btn-outline"><i class="fas fa-user-tie"></i>Wholesale Login</a>
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-comment-alt"></i>Get Started</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Elevate Your Coffee Experience</h1>
+            <p>Premium coffee equipment, expert training, and comprehensive solutions for coffee enthusiasts and professionals worldwide.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="#products" class="btn btn-primary"><i class="fas fa-store"></i>Explore Products</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-phone-alt"></i>Contact Us</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span style="font-size: 30px; color: var(--accent);"><i class="fas fa-chevron-down"></i></span>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Why Choose Aqeek?</h2>
+        <p class="section-subtitle">We provide end-to-end coffee solutions with premium equipment, professional training, and exceptional support for your coffee journey.</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-coffee"></i></div>
+                <h3>Premium Equipment</h3>
+                <p>Curated selection of professional-grade espresso machines, grinders, and accessories from world-renowned brands.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Expert Training</h3>
+                <p>Comprehensive barista training programs designed to elevate your coffee-making skills to professional standards.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-tools"></i></div>
+                <h3>Full Support</h3>
+                <p>Complete maintenance, repair services, and genuine replacement parts to keep your equipment running perfectly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-building"></i></div>
+                <h3>Business Solutions</h3>
+                <p>Turnkey coffee shop solutions including equipment selection, installation, and ongoing business consultation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                <h3>Global Brands</h3>
+                <p>Authorized distributor of Rocket Espresso, La Marzocco, Mahlkönig, and other premium coffee equipment brands.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-award"></i></div>
+                <h3>Quality Assurance</h3>
+                <p>Every product is rigorously tested and comes with comprehensive warranty coverage and after-sales support.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section products-section" id="products">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">Discover our collection of premium Yemeni coffee blends and professional equipment</p>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All Products</button>
+            <button class="filter-btn" data-filter="coffee">Coffee</button>
+            <button class="filter-btn" data-filter="machines">Machines</button>
+            <button class="filter-btn" data-filter="grinders">Grinders</button>
+            <button class="filter-btn" data-filter="accessories">Accessories</button>
+        </div>
+        <div class="products-grid">
+            <div class="product-card" data-category="coffee">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Adeni Coffee Mix">
+                </div>
+                <div class="product-badge">New</div>
+                <div class="product-info">
+                    <h3>Adeni Coffee Mix</h3>
+                    <p>Premium Yemeni coffee blend with rich, aromatic flavor profile</p>
+                    <div class="product-footer">
+                        <span class="price">$24.99</span>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="coffee">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Yemeni Mokhtar Coffee">
+                </div>
+                <div class="product-badge">Bestseller</div>
+                <div class="product-info">
+                    <h3>Yemeni Mokhtar Coffee</h3>
+                    <p>Single-origin specialty coffee with notes of chocolate and spice</p>
+                    <div class="product-footer">
+                        <span class="price">$29.99</span>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="coffee">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hadhramaut Coffee Mix">
+                </div>
+                <div class="product-info">
+                    <h3>Hadhramaut Coffee Mix</h3>
+                    <p>Traditional blend with smooth body and sweet finish</p>
+                    <div class="product-footer">
+                        <span class="price">$26.99</span>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="machines">
+                <div class="product-image">
+                    <img src="product 2.webp" alt="Rocket Espresso R58">
+                </div>
+                <div class="product-badge">Professional</div>
+                <div class="product-info">
+                    <h3>Rocket Espresso R58</h3>
+                    <p>Dual boiler espresso machine with PID temperature control</p>
+                    <div class="product-footer">
+                        <span class="price">$3,299</span>
+                        <button class="add-to-cart"><i class="fas fa-eye"></i>View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="grinders">
+                <div class="product-image">
+                    <img src="/product.webp" alt="Mahlkönig E65S">
+                </div>
+                <div class="product-info">
+                    <h3>Mahlkönig E65S</h3>
+                    <p>Professional grinder with 65mm flat burrs and dosing control</p>
+                    <div class="product-footer">
+                        <span class="price">$1,899</span>
+                        <button class="add-to-cart"><i class="fas fa-eye"></i>View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="coffee">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Isbaisi Coffee Mix">
+                </div>
+                <div class="product-badge">Limited</div>
+                <div class="product-info">
+                    <h3>Isbaisi Coffee Mix</h3>
+                    <p>Rare blend with floral and fruity undertones</p>
+                    <div class="product-footer">
+                        <span class="price">$32.99</span>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="accessories">
+                <div class="product-image">
+                    <img src="product 3.webp" alt="Professional Milk Pitcher">
+                </div>
+                <div class="product-info">
+                    <h3>Professional Milk Pitcher</h3>
+                    <p>Stainless steel pitcher for perfect latte art</p>
+                    <div class="product-footer">
+                        <span class="price">$39.99</span>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="machines">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="La Marzocco Linea Mini">
+                </div>
+                <div class="product-badge">New</div>
+                <div class="product-info">
+                    <h3>La Marzocco Linea Mini</h3>
+                    <p>Compact dual boiler machine with pro-grade performance</p>
+                    <div class="product-footer">
+                        <span class="price">$5,499</span>
+                        <button class="add-to-cart"><i class="fas fa-eye"></i>View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="#" class="btn btn-primary"><i class="fas fa-store"></i>View All Products</a>
+        </div>
+    </section>
+
+    <section class="product-demo-section">
+        <h2 class="section-title">Interactive Product Experience</h2>
+        <p class="section-subtitle">Explore our premium equipment with interactive demos and 360° views</p>
+        <div class="demo-container">
+            <div style="background-image: url(360.jpg); background-size: cover; height:30pc;" class="demo-viewport">
+            </div>
+            <div class="demo-info">
+                <h3>Rocket Espresso R58</h3>
+                <p>Experience the precision and craftsmanship of our flagship dual boiler espresso machine. Explore every detail with our interactive 360° viewer.</p>
+                <ul class="demo-features">
+                    <li>Dual boiler system for simultaneous brewing and steaming</li>
+                    <li>PID temperature control for precision brewing</li>
+                    <li>Rotary pump for quiet operation</li>
+                    <li>E61 group head for optimal extraction</li>
+                </ul>
+            
+            </div>
+        </div>
+    </section>
+
+    <section class="section training-section" id="training">
+        <h2 class="section-title">Barista Training Academy</h2>
+        <p class="section-subtitle">Become a professional barista with our comprehensive training program</p>
+        <div class="training-content">
+            <div class="training-images">
+                <div class="training-image">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Barista Training">
+                </div>
+                <div class="training-image">
+                    <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Latte Art">
+                </div>
+                <div class="training-image">
+                    <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coffee Cupping">
+                </div>
+                <div class="training-image">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Equipment Training">
+                </div>
+            </div>
+            <div class="training-text">
+                <h3>Master the Art of Coffee</h3>
+                <p>Our comprehensive 1:1 training program covers everything from basic espresso extraction to advanced latte art techniques. Learn from certified trainers with years of industry experience.</p>
+                <ul class="training-features">
+                    <li>Professional espresso extraction techniques</li>
+                    <li>Milk steaming and latte art mastery</li>
+                    <li>Coffee cupping and flavor profiling</li>
+                    <li>Equipment maintenance and troubleshooting</li>
+                    <li>Customer service excellence</li>
+                    <li>Business management fundamentals</li>
+                    <li>Certification upon completion</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-user-graduate"></i>Enroll Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section wholesale-section" id="wholesale">
+        <h2 class="section-title">Wholesale Partnership Program</h2>
+        <p class="section-subtitle">Join our exclusive wholesale program and unlock special pricing for bulk orders</p>
+        <div class="wholesale-benefits">
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-tags"></i></div>
+                <h4>Tiered Pricing</h4>
+                <p>Get up to 40% discount on bulk orders with our competitive wholesale pricing structure</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-shipping-fast"></i></div>
+                <h4>Priority Shipping</h4>
+                <p>Fast and reliable delivery with dedicated logistics support for wholesale partners</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-headset"></i></div>
+                <h4>Dedicated Support</h4>
+                <p>Personal account manager to assist with orders, technical support, and business growth</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-box-open"></i></div>
+                <h4>Flexible Orders</h4>
+                <p>No minimum order requirements and flexible payment terms for approved partners</p>
+            </div>
+        </div>
+        <div class="wholesale-cta">
+            <h3>Ready to Partner with Us?</h3>
+            <p>Register for a wholesale account and get access to exclusive pricing and benefits</p>
+            <button class="btn btn-primary" onclick="openModal('wholesaleModal')"><i class="fas fa-user-tie"></i>Apply for Wholesale Account</button>
+        </div>
+    </section>
+
+    <section class="section parts-section" id="parts">
+        <h2 class="section-title">Espresso Parts & Accessories</h2>
+        <p class="section-subtitle">Genuine replacement parts and accessories for all major espresso machine brands</p>
+        <div class="parts-categories">
+            <button class="category-btn active"><i class="fas fa-th"></i>All Parts</button>
+            <button class="category-btn"><i class="fas fa-filter"></i>Portafilters</button>
+            <button class="category-btn"><i class="fas fa-cog"></i>Group Heads</button>
+            <button class="category-btn"><i class="fas fa-ring"></i>Gaskets & Seals</button>
+            <button class="category-btn"><i class="fas fa-tint"></i>Pumps</button>
+            <!-- <button class="category-btn"><i class="fas fa-fire"></i>Boilers</button> -->
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="products.avif" alt="58mm Portafilter">
+                </div>
+                <div class="product-info">
+                    <h3>58mm Portafilter</h3>
+                    <p>Professional bottomless portafilter for E61 group heads</p>
+                    <div class="product-footer">
+                        <span class="price">$89.99</span>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="products.avif" alt="Shower Screen">
+                </div>
+                <div class="product-info">
+                    <h3>Shower Screen</h3>
+                    <p>IMS precision shower screen for improved extraction</p>
+                    <div class="product-footer">
+                        <span class="price">$34.99</span>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="products.avif" alt="Group Gasket Set">
+                </div>
+                <div class="product-info">
+                    <h3>Group Gasket Set</h3>
+                    <p>Premium silicone gaskets for leak-free operation</p>
+                    <div class="product-footer">
+                        <span class="price">$19.99</span>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="products.avif" alt="Burr Set">
+                </div>
+                <div class="product-info">
+                    <h3>Burr Set</h3>
+                    <p>Replacement burrs for various grinder models</p>
+                    <div class="product-footer">
+                        <span class="price">$149.99</span>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="#" class="btn btn-primary"><i class="fas fa-wrench"></i>Browse All Parts</a>
+        </div>
+    </section>
+
+    <section class="brands-section">
+        <h2 class="section-title">Trusted Brands We Carry</h2>
+        <div class="brands-grid">
+            <div class="brand-logo"><i class="fas fa-rocket"></i></div>
+            <div class="brand-logo"><i class="fas fa-mug-hot"></i></div>
+            <div class="brand-logo"><i class="fas fa-bolt"></i></div>
+            <div class="brand-logo"><i class="fas fa-tools"></i></div>
+            <div class="brand-logo"><i class="fas fa-gem"></i></div>
+        </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Have questions? We're here to help you find the perfect coffee solution</p>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Let's Start a Conversation</h3>
+                <p>Whether you're looking to start your dream coffee shop, upgrade your equipment, or simply have questions about our products, our team is ready to assist you.</p>
+                <ul class="contact-details">
+                    <li>
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <strong>Email</strong><br>
+                            info@aqeek.com
+                        </div>
+                    </li>
+                    <li>
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <strong>Phone</strong><br>
+                            +123 456 789
+                        </div>
+                    </li>
+                    <li>
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <strong>Location</strong><br>
+                            Your ADDRESS
+                        </div>
+                    </li>
+                    <li>
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <strong>Hours</strong><br>
+                            Mon-Sat: 9:00 AM - 8:00 PM
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">I'm Interested In</label>
+                        <select id="interest" name="interest">
+                            <option value="">Select an option</option>
+                            <option value="equipment">Equipment</option>
+                            <option value="training">Training</option>
+                            <option value="wholesale">Wholesale</option>
+                            <option value="parts">Espresso Parts</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i>Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Aqeek Coffee</h4>
+                <p style="color: rgba(255,255,255,0.7); line-height: 1.8;">Your trusted partner for premium coffee equipment, training, and complete coffee shop solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#training">Training</a></li>
+                    <li><a href="#wholesale">Wholesale</a></li>
+                    <li><a href="#parts">Espresso Parts</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Warranty</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Aqeek Coffee. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="wholesaleModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('wholesaleModal')">&times;</span>
+            <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 20px; color: var(--primary);">Wholesale Application</h2>
+            <form>
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company" required>
+                </div>
+                <div class="form-group">
+                    <label for="businessType">Business Type</label>
+                    <input type="text" id="businessType" name="businessType" placeholder="e.g., Cafe, Restaurant, Distributor" required>
+                </div>
+                <div class="form-group">
+                    <label for="wEmail">Email Address</label>
+                    <input type="email" id="wEmail" name="wEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="wPhone">Phone Number</label>
+                    <input type="tel" id="wPhone" name="wPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="volume">Expected Monthly Order Volume</label>
+                    <input type="text" id="volume" name="volume" placeholder="e.g., 50-100 units">
+                </div>
+                <button type="submit" class="submit-btn"><i class="fas fa-user-tie"></i>Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const dotsContainer = document.getElementById('dotsContainer');
+        for(let i = 0; i < 50; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.style.left = Math.random() * 100 + '%';
+            dot.style.top = Math.random() * 100 + '%';
+            dot.style.animationDelay = Math.random() * 3 + 's';
+            dotsContainer.appendChild(dot);
+        }
+
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                productCards.forEach(card => {
+                    if(filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+    
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you shortly.');
+            e.target.reset();
+        });
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Added';
+                btn.style.background = 'var(--accent)';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'var(--primary)';
+                }, 2000);
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize the first demo
+        playDemo('360');
+    </script>
+</body>
+</html>
